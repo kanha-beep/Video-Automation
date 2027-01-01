@@ -1,0 +1,12 @@
+.env
+client_secrets.json
+token.json
+drive_token.json
+data/
+logs/
+output/
+processed/
+failed/
+__pycache__/
+*.pyc
+.venv/
