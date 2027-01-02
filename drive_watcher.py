@@ -51,6 +51,7 @@ class DriveWatcher:
         self.state_file.write_text(json.dumps(sorted(self.seen), indent=2), encoding="utf-8")
 
     def download_new(self) -> list[Path]:
+        log.info("DRIVE STEP 1: Checking folder %s for new videos", self.folder_id)
         query = (
             f"'{self.folder_id}' in parents and trashed = false "
             "and mimeType != 'application/vnd.google-apps.folder'"
@@ -76,8 +77,12 @@ class DriveWatcher:
                 done = False
                 while not done:
                     _, done = downloader.next_chunk()
+            log.info("DRIVE STEP 2: Download complete: %s", destination)
             self.seen.add(file_id)
             downloaded.append(destination)
         if downloaded:
             self._write_state()
+            log.info("DRIVE STEP 3: Recorded %s downloaded video(s)", len(downloaded))
+        else:
+            log.info("DRIVE STEP 2: No new videos found")
         return downloaded

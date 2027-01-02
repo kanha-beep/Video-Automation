@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import logging
+import time
 from datetime import datetime, timezone
 
 from google.auth.transport.requests import Request
@@ -36,6 +37,7 @@ class YouTubeUploader:
         return build("youtube", "v3", credentials=creds)
 
     def upload(self, path: Path, metadata: dict, dry_run: bool = False) -> str:
+        log.info("YouTube upload preparing: %s", path.name)
         title = metadata.get("title") or path.stem
         description = metadata.get("description", "")
         tags = metadata.get("tags", [])
@@ -63,9 +65,20 @@ class YouTubeUploader:
             body=body,
             media_body=MediaFileUpload(str(path), chunksize=-1, resumable=True),
         )
+        log.info("YouTube upload request created: %s", path.name)
         response = None
+        retries = 0
         while response is None:
-            _, response = request.next_chunk()
+            try:
+                _, response = request.next_chunk()
+                retries = 0
+            except Exception as exc:
+                retries += 1
+                if retries > 3:
+                    raise
+                delay = 2 ** retries
+                log.warning("YouTube upload connection interrupted (%s); retrying in %ss", exc, delay)
+                time.sleep(delay)
         video_id = response["id"]
         log.info("YouTube upload complete: https://youtu.be/%s", video_id)
         return video_id

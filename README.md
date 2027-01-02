@@ -162,4 +162,23 @@ python publisher.py publish output\reels\my-reel.mp4
 - Do not use Selenium, password automation, or unofficial Instagram endpoints.
 - Never commit `.env`, `client_secrets.json`, or `token.json`.
 - Keep the first YouTube test private and Instagram disabled until OAuth and the public URL have been verified.
+
+## Frontend upload mode
+
+The included `SM_.1%Growth.html` dashboard can send a local video file to the backend bridge without changing the Drive automation.
+
+Start the bridge:
+
+```powershell
+python api_bridge.py
+```
+
+Open `SM_.1%Growth.html` in a browser. In **Settings**, enter:
+
+```text
+Backend URL: http://127.0.0.1:8787
+Admin API Secret Key: change-this-local-secret
+```
+
+Click **Save Config**, then **Test Connection**. Use **New Post**, select **All connected platforms**, choose a video, and click **Send to Live Backend**. The bridge saves the upload in `output/reels` and reuses the existing enabled YouTube/Instagram publishers. The current bridge publishes immediately; the Drive watcher remains a separate continuous automation.
 "# Video-Automation" 

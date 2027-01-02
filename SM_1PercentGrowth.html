@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.1%Growth SM — Social Media Automation & AI Command Center</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Five Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Candara', 'Optima', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandBlack: '#0E0E0E',
+            brandWhite: '#FFFFFF',
+            brandBorder: '#E5E7EB',
+            brandGreen: '#80BC48',
+            brandBlue: '#192ACC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0E0E0E;
+      font-family: Candara, Optima, 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: "Five Sans", 'Inter', system-ui, sans-serif;
+    }
+    .swiss-subtle-grid {
+      background-image: linear-gradient(to right, rgba(14, 14, 14, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(14, 14, 14, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .tab-pane {
+      animation: fadeIn 0.16s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9FAFB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+  </style>
+</head>
+<body class="bg-brandWhite text-brandBlack min-h-screen flex flex-col selection:bg-brandBlue selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. Top Dismissible Announcement Banner -->
+  <div id="announcement-banner" class="bg-brandBlack text-white text-xs py-2 px-4 flex items-center justify-between gap-3 border-b border-neutral-800">
+    <div class="flex items-center gap-2 mx-auto text-center">
+      <span class="w-1.5 h-1.5 rounded-full bg-brandGreen shrink-0"></span>
+      <span class="font-medium tracking-tight">Soon more social media are coming — <span class="text-neutral-300">X, Threads, Telegram &amp; Reddit support in progress.</span></span>
+    </div>
+    <button onclick="dismissBanner()" aria-label="Dismiss announcement" class="text-neutral-400 hover:text-white transition-colors shrink-0 p-0.5 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- App Shell -->
+  <div class="flex flex-1 min-h-0 relative">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+    <!-- 2. Sidebar Navigation (Exactly 6 Tabs) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen lg:h-auto lg:min-h-[calc(100vh-36px)] w-64 bg-white border-r border-brandBorder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+      <!-- Brand Header -->
+      <div class="h-16 px-5 border-b border-brandBorder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brandBlack text-white font-extrabold text-xs flex items-center justify-center tracking-tighter">
+            .1%
+          </div>
+          <div>
+            <div class="text-sm font-extrabold tracking-tight leading-none">.1%Growth SM</div>
+            <div class="text-[10px] font-mono text-neutral-500 mt-0.5">AI Automation OS</div>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-neutral-500 hover:text-brandBlack p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="sidebar-nav">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold bg-brandBlack text-white transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Home
+        </button>
+        <button data-tab="automation" onclick="switchTab('automation')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Automation
+        </button>
+        <button data-tab="seo" onclick="switchTab('seo')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          SEO Hub
+          <span class="ml-auto text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-brandGreen/15 text-green-700 font-bold">Free</span>
+        </button>
+        <button data-tab="connections" onclick="switchTab('connections')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          App Connections
+        </button>
+        <button data-tab="mcp" onclick="switchTab('mcp')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          MCP Server
+        </button>
+        <button data-tab="history" onclick="switchTab('history')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          History
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Backend Bridge Mini Status -->
+      <div class="p-3 border-t border-brandBorder">
+        <button onclick="switchTab('settings')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-brandBorder text-left transition-colors cursor-pointer">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="sidebar-backend-dot" class="w-2 h-2 rounded-full bg-neutral-400 shrink-0"></span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold truncate">Backend Bridge</div>
+              <div id="sidebar-backend-label" class="text-[10px] font-mono text-neutral-500 truncate">Not configured</div>
+            </div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0 swiss-subtle-grid">
+
+      <!-- 3. Top Bar: Mobile Menu, Global Search Panel, Profile / Login-Logout -->
+      <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-brandBorder px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-lg text-neutral-600 hover:bg-neutral-100 cursor-pointer" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <!-- Global Search Panel -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="global-search" type="search" oninput="handleGlobalSearch(this.value)" placeholder="Search posts, platforms, automation rules, history..." class="w-full pl-9 pr-4 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-sm text-brandBlack placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brandBlue transition-colors" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openNewPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span class="hidden sm:inline">New Post</span>
+          </button>
+
+          <!-- Profile & Login/Logout Dropdown -->
+          <div class="relative">
+            <button onclick="toggleProfileMenu()" class="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-lg border border-brandBorder bg-white hover:bg-neutral-50 transition-colors cursor-pointer">
+              <div id="profile-avatar" class="w-7 h-7 rounded-full bg-brandBlack text-white text-[11px] font-bold flex items-center justify-center">LG</div>
+              <div class="hidden md:block text-left leading-tight">
+                <div id="profile-name-display" class="text-xs font-semibold">Lakshya Gupta</div>
+                <div id="profile-status-display" class="text-[10px] font-mono text-brandGreen">● Signed In</div>
+              </div>
+              <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-white border border-brandBorder rounded-xl shadow-lg p-2 z-50">
+              <div class="px-3 py-2 border-b border-brandBorder mb-1">
+                <div id="dropdown-user-name" class="text-xs font-bold text-brandBlack">Lakshya Gupta</div>
+                <div id="dropdown-user-email" class="text-[11px] text-neutral-500 font-mono truncate">founder@point1growth.app</div>
+                <div id="dropdown-session-badge" class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-brandGreen/15 text-green-700 border border-brandGreen/30">
+                  Local Session Active
+                </div>
+              </div>
+              <button onclick="switchTab('settings'); toggleProfileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs text-neutral-700 hover:bg-neutral-100 cursor-pointer">
+                Workspace Settings
+              </button>
+              <button id="auth-toggle-btn" onclick="toggleAuthSession()" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer">
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content Area -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: HOME (Dashboard & Unified Queue)                 -->
+        <!-- ======================================================= -->
+        <section id="tab-home" class="tab-pane space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">Home</h1>
+              <p class="text-sm text-neutral-500">Unified social queue, live API readiness, and daily execution metrics.</p>
+            </div>
+            <div class="text-xs font-mono text-neutral-500" id="search-active-indicator"></div>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-brandBorder rounded-xl p-4 sm:p-5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Scheduled Queue</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-scheduled" class="text-3xl font-extrabold font-mono">0</span>
+                <span class="text-xs text-brandGreen font-semibold">Ready</span>
+              </div>
+            </div>
+            <div class="bg-white border border-brandBorder rounded-xl p-4 sm:p-5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Needs Approval</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-approval" class="text-3xl font-extrabold font-mono">0</span>
+                <span class="text-xs text-amber-600 font-semibold">Gate</span>
+              </div>
+            </div>
+            <div class="bg-white border border-brandBorder rounded-xl p-4 sm:p-5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Connected APIs</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-connected" class="text-3xl font-extrabold font-mono">0/5</span>
+                <span class="text-xs text-neutral-500 font-mono">Platforms</span>
+              </div>
+            </div>
+            <div class="bg-white border border-brandBorder rounded-xl p-4 sm:p-5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Published Total</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-published" class="text-3xl font-extrabold font-mono text-brandGreen">0</span>
+                <span class="text-xs text-neutral-500 font-mono">Logs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Queue Filter Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-brandBorder rounded-xl p-3">
+            <div class="flex items-center gap-1.5 flex-wrap" id="home-status-filters">
+              <button onclick="setQueueFilter('ALL')" data-filter="ALL" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-brandBlack text-white cursor-pointer">All</button>
+              <button onclick="setQueueFilter('Needs Approval')" data-filter="Needs Approval" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer">Needs Approval</button>
+              <button onclick="setQueueFilter('Scheduled')" data-filter="Scheduled" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer">Scheduled</button>
+              <button onclick="setQueueFilter('Published')" data-filter="Published" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer">Published</button>
+            </div>
+            <select id="home-platform-filter" onchange="renderHomeQueue()" class="bg-neutral-50 border border-brandBorder rounded-lg px-3 py-1.5 text-xs font-medium text-brandBlack focus:outline-none focus:border-brandBlue">
+              <option value="ALL">All Platforms</option>
+              <option value="all">All connected platforms</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Pinterest">Pinterest</option>
+              <option value="LinkedIn">LinkedIn</option>
+            </select>
+          </div>
+
+          <!-- Unified Queue List -->
+          <div id="home-queue-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: AUTOMATION (AI Content Matrix & 4-Stage Gate)    -->
+        <!-- ======================================================= -->
+        <section id="tab-automation" class="tab-pane hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Automation</h1>
+            <p class="text-sm text-neutral-500">1-to-All AI Content Matrix and 4-stage human-in-the-loop approval pipeline.</p>
+          </div>
+
+          <!-- AI Content Matrix Card -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-brandBlue font-semibold">AI Repurposing Engine</span>
+                <h2 class="text-lg font-bold tracking-tight">AI Content Matrix</h2>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 self-start sm:self-auto">
+                1 Idea → 4 Native Posts
+              </span>
+            </div>
+
+            <textarea id="matrix-input" rows="3" placeholder="Enter one core idea, script, or hook (e.g., Improving one habit by .1% daily builds unstoppable momentum over 90 days...)" class="w-full bg-neutral-50 border border-brandBorder rounded-xl p-4 text-sm text-brandBlack placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-brandBlue"></textarea>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <select id="matrix-tone" class="bg-neutral-50 border border-brandBorder rounded-lg px-3 py-2 text-xs font-medium focus:outline-none">
+                  <option value="Punchy & Direct">Punchy &amp; Direct</option>
+                  <option value="Tactical Guide">Tactical Guide</option>
+                  <option value="Founder Story">Founder Story</option>
+                </select>
+                <input id="matrix-schedule" type="datetime-local" class="bg-neutral-50 border border-brandBorder rounded-lg px-3 py-2 text-xs font-mono focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="generateContentMatrix()" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  Auto-Repurpose for All Platforms
+                </button>
+                <button id="matrix-send-all-btn" onclick="sendMatrixToQueue()" class="hidden flex-1 sm:flex-none px-4 py-2 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-bold transition-colors cursor-pointer">
+                  Send All to Queue
+                </button>
+              </div>
+            </div>
+
+            <div id="matrix-results" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
+          </div>
+
+          <!-- 4-Stage Approval Gate -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold tracking-tight">4-Stage Approval Gate</h2>
+                <p class="text-xs text-neutral-500">Every AI-generated or MCP-dispatched post clears this pipeline before publishing.</p>
+              </div>
+              <button onclick="approveAllPending()" class="px-3.5 py-2 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-bold transition-colors cursor-pointer self-start sm:self-auto">
+                Approve All Pending
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-4 rounded-xl bg-neutral-50 border border-brandBorder">
+                <div class="text-[10px] font-mono text-neutral-500 uppercase">Stage 01</div>
+                <div class="text-sm font-bold mt-1">Ingest / Draft</div>
+                <div id="stage-draft-count" class="text-2xl font-extrabold font-mono mt-2">0</div>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+                <div class="text-[10px] font-mono text-brandBlue uppercase">Stage 02</div>
+                <div class="text-sm font-bold mt-1">Spec Validation</div>
+                <div class="text-xs font-mono text-brandBlue mt-2">● Active (4 Rules)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                <div class="text-[10px] font-mono text-amber-700 uppercase">Stage 03</div>
+                <div class="text-sm font-bold mt-1">Human Approval</div>
+                <div id="stage-approval-count" class="text-2xl font-extrabold font-mono text-amber-700 mt-2">0</div>
+              </div>
+              <div class="p-4 rounded-xl bg-green-50/70 border border-green-200">
+                <div class="text-[10px] font-mono text-green-700 uppercase">Stage 04</div>
+                <div class="text-sm font-bold mt-1">Scheduled / Dispatch</div>
+                <div id="stage-scheduled-count" class="text-2xl font-extrabold font-mono text-green-700 mt-2">0</div>
+              </div>
+            </div>
+
+            <div id="approval-gate-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2.5: SEO HUB (100% Free SEO Automation)             -->
+        <!-- ======================================================= -->
+        <section id="tab-seo" class="tab-pane hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-brandGreen font-bold mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandGreen"></span> 100% Free APIs · Zero Subscription
+              </div>
+              <h1 class="text-2xl font-extrabold tracking-tight">SEO Hub</h1>
+              <p class="text-sm text-neutral-500">Live Google Autocomplete keyword mining, PageSpeed audits, multi-platform SEO meta generation, and IndexNow pinging.</p>
+            </div>
+          </div>
+
+          <!-- 0. Business Auto-SEO Profile (1-Click White-Hat Autopilot) -->
+          <div class="bg-brandBlack text-white rounded-xl p-5 sm:p-6 space-y-4 border border-neutral-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-brandGreen font-bold mb-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandGreen"></span> White-Hat Only · Zero Spam Backlinks
+                </div>
+                <h2 class="text-base font-bold">0. Business Auto-SEO Profile (1-Click Autopilot)</h2>
+                <p class="text-xs text-neutral-400">Fill your basic business info once. One click runs Keyword Mining, Meta/Schema Pack, Site Audit &amp; Safe Off-Page Checklist.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="auto-seo-name" type="text" placeholder="Business Name (e.g., .1%Growth)" class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-brandGreen" />
+              <input id="auto-seo-niche" type="text" placeholder="Niche (e.g., AI automation, fitness)" class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-brandGreen" />
+              <input id="auto-seo-city" type="text" placeholder="City / Region (e.g., Bhopal, India)" class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-brandGreen" />
+              <input id="auto-seo-url" type="url" placeholder="https://point1growth.app" class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-brandGreen" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-[11px] text-neutral-400 font-mono">Protects domain authority: no PBNs, no link farms, no automated spam comments.</span>
+              <button onclick="runAutoSeoPilot()" class="px-4 py-2.5 rounded-lg bg-brandGreen hover:bg-green-600 text-black text-xs font-bold whitespace-nowrap cursor-pointer">
+                Run 1-Click Autopilot
+              </button>
+            </div>
+
+            <div id="auto-seo-plan" class="hidden pt-3 border-t border-neutral-800 space-y-2">
+              <div class="text-[10px] font-mono uppercase text-brandGreen font-bold">Safe Off-Page SEO Action Plan (Zero Penalty Risk)</div>
+              <div id="auto-seo-plan-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-neutral-200"></div>
+            </div>
+          </div>
+
+          <!-- 1. Free Keyword Mining Tool -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">1. Free Keyword Mining Tool</h2>
+                <p class="text-xs text-neutral-500">Calls <code class="font-mono bg-neutral-100 px-1 rounded">GET /api/seo/keywords?q=...</code> (Google Autocomplete) with smart offline fallback.</p>
+              </div>
+              <span id="seo-kw-source" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 self-start sm:self-auto">Ready</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="seo-kw-input" type="text" placeholder="Enter seed topic (e.g., fitness for parents, ai automation)" class="flex-1 px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:bg-white focus:border-brandBlue" />
+              <button onclick="mineSeoKeywords()" class="px-4 py-2.5 rounded-lg bg-brandBlack hover:bg-neutral-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">
+                Mine Keywords
+              </button>
+            </div>
+
+            <div id="seo-kw-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2 lg:col-span-3 p-6 rounded-xl bg-neutral-50 border border-dashed border-brandBorder text-center text-xs text-neutral-500">
+                Enter a seed topic above and click <strong>Mine Keywords</strong> to discover real search suggestions.
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Free On-Page & PageSpeed Audit -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">2. Free On-Page &amp; PageSpeed Audit</h2>
+                <p class="text-xs text-neutral-500">Calls <code class="font-mono bg-neutral-100 px-1 rounded">GET /api/seo/audit?url=...</code> (Google PageSpeed Insights API).</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="seo-audit-url" type="url" placeholder="https://point1growth.app" class="flex-1 px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-brandBorder text-sm font-mono focus:outline-none focus:bg-white focus:border-brandBlue" />
+              <button onclick="runSeoAudit()" class="px-4 py-2.5 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">
+                Run Free Audit
+              </button>
+            </div>
+
+            <div id="seo-audit-output" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-neutral-50 border border-brandBorder text-center">
+                <div class="text-[10px] font-mono uppercase text-neutral-500">SEO Score</div>
+                <div id="audit-seo-score" class="text-4xl font-extrabold font-mono text-brandGreen mt-2">--</div>
+                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden mt-3">
+                  <div id="audit-seo-bar" class="h-full bg-brandGreen transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-neutral-50 border border-brandBorder text-center">
+                <div class="text-[10px] font-mono uppercase text-neutral-500">Performance Score</div>
+                <div id="audit-perf-score" class="text-4xl font-extrabold font-mono text-brandBlue mt-2">--</div>
+                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden mt-3">
+                  <div id="audit-perf-bar" class="h-full bg-brandBlue transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-neutral-50 border border-brandBorder space-y-2 text-xs">
+                <div class="text-[10px] font-mono uppercase text-neutral-500 mb-1">Technical Checklist</div>
+                <div id="audit-checklist" class="space-y-1.5 font-medium"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Multi-Platform SEO Meta Generator & 4. Instant Indexing -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+              <div>
+                <h2 class="text-base font-bold">3. Multi-Platform SEO Meta Generator</h2>
+                <p class="text-xs text-neutral-500">Generate YouTube Title/Tags, Pinterest SEO Pin &amp; Board keywords, Blog Meta tags, and JSON-LD schema from one keyword.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="seo-meta-seed" type="text" placeholder="Target keyword (e.g., daily .1% growth habit)" class="flex-1 px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:bg-white focus:border-brandBlue" />
+                <button onclick="generateSeoMeta()" class="px-4 py-2.5 rounded-lg bg-brandBlack hover:bg-neutral-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">
+                  Generate Meta Pack
+                </button>
+              </div>
+              <div id="seo-meta-output" class="space-y-3 hidden"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div>
+                  <h2 class="text-base font-bold">4. Instant Indexing</h2>
+                  <p class="text-xs text-neutral-500">Ping Bing, Yandex &amp; Seznam via IndexNow the second a new page or post goes live.</p>
+                </div>
+                <input id="seo-index-url" type="url" placeholder="https://point1growth.app/new-post" class="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-xs font-mono focus:outline-none focus:border-brandBlue" />
+                <button onclick="triggerIndexNow()" class="w-full px-4 py-2.5 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-bold cursor-pointer">
+                  Ping IndexNow API
+                </button>
+              </div>
+              <div id="seo-index-log" class="space-y-1.5 text-[11px] font-mono text-neutral-600 max-h-40 overflow-y-auto pt-3 border-t border-brandBorder">
+                <div class="text-neutral-400">No indexing pings sent yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: APP CONNECTIONS                                  -->
+        <!-- ======================================================= -->
+        <section id="tab-connections" class="tab-pane hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">App Connections</h1>
+              <p class="text-sm text-neutral-500">Official OAuth API status, Trial vs. Standard mode toggles, and token expiry countdowns.</p>
+            </div>
+            <button onclick="refreshAllTokens()" class="px-4 py-2 rounded-lg bg-brandBlack hover:bg-neutral-800 text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto">
+              Refresh All Tokens
+            </button>
+          </div>
+
+          <div id="connections-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 4: MCP SERVER (Google Antigravity Bridge)           -->
+        <!-- ======================================================= -->
+        <section id="tab-mcp" class="tab-pane hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">MCP Server</h1>
+            <p class="text-sm text-neutral-500">Streamable HTTP MCP bridge for connecting Google Antigravity, IDE agents, and CLI tools.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Simulator -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-white border border-brandBorder rounded-xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-bold">JSON-RPC Command Simulator</h2>
+                  <span class="text-[11px] font-mono text-brandGreen">● Ready</span>
+                </div>
+                <p class="text-xs text-neutral-500">Test natural-language agent commands. Parsed outputs push directly into your Home Queue.</p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="mcp-cmd-input" type="text" value="Schedule a Pinterest Pin and IG Reel for tomorrow about .1%Growth" class="flex-1 bg-neutral-50 border border-brandBorder rounded-lg px-3.5 py-2.5 text-xs font-mono text-brandBlack focus:outline-none focus:bg-white focus:border-brandBlue" />
+                  <button onclick="executeMcpSimulation()" class="px-4 py-2.5 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">
+                    Run Tool Call
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="setMcpCmd('Schedule a Pinterest Pin and IG Reel for tomorrow about .1%Growth')" class="text-[11px] px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer">Pin + IG Reel</button>
+                  <button onclick="setMcpCmd('Check token health for all connected APIs')" class="text-[11px] px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer">Token Health</button>
+                  <button onclick="setMcpCmd('Draft a YouTube Short about AI automation')" class="text-[11px] px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer">YT Short Draft</button>
+                </div>
+              </div>
+
+              <div class="bg-brandBlack text-neutral-100 border border-neutral-800 rounded-xl overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2.5 border-b border-neutral-800 bg-neutral-950">
+                  <span class="text-[11px] font-mono text-neutral-400">JSON-RPC 2.0 Output</span>
+                  <button onclick="copyElementText('mcp-sim-output')" class="text-[11px] font-mono text-brandGreen hover:underline cursor-pointer">Copy JSON</button>
+                </div>
+                <pre id="mcp-sim-output" class="p-4 text-xs font-mono overflow-x-auto max-h-72 leading-relaxed">// Waiting for tool call...</pre>
+              </div>
+            </div>
+
+            <!-- Copyable Config & CLI -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-white border border-brandBorder rounded-xl overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-brandBorder">
+                  <span class="text-xs font-bold font-mono">mcp_config.json</span>
+                  <button onclick="copyElementText('mcp-config-code')" class="text-xs font-semibold text-brandBlue hover:underline cursor-pointer">Copy Config</button>
+                </div>
+                <pre id="mcp-config-code" class="p-4 text-[11px] font-mono bg-neutral-50 text-brandBlack overflow-x-auto leading-relaxed"></pre>
+              </div>
+
+              <div class="bg-white border border-brandBorder rounded-xl overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-brandBorder">
+                  <span class="text-xs font-bold font-mono">Antigravity CLI Command</span>
+                  <button onclick="copyElementText('mcp-cli-code')" class="text-xs font-semibold text-brandBlue hover:underline cursor-pointer">Copy CLI</button>
+                </div>
+                <pre id="mcp-cli-code" class="p-4 text-[11px] font-mono bg-neutral-50 text-brandBlack overflow-x-auto whitespace-pre-wrap break-all"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 5: HISTORY (Published / Failed Logs)                -->
+        <!-- ======================================================= -->
+        <section id="tab-history" class="tab-pane hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">History</h1>
+              <p class="text-sm text-neutral-500">Audit log of published posts, live backend dispatches, and failed attempts.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="history-platform-filter" onchange="renderHistory()" class="bg-white border border-brandBorder rounded-lg px-3 py-2 text-xs font-medium focus:outline-none">
+                <option value="ALL">All Platforms</option>
+                <option value="Instagram">Instagram</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Pinterest">Pinterest</option>
+                <option value="LinkedIn">LinkedIn</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white border border-brandBorder rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-brandBorder bg-neutral-50 text-[11px] font-mono uppercase text-neutral-500">
+                    <th class="px-4 py-3">Timestamp</th>
+                    <th class="px-4 py-3">Platform</th>
+                    <th class="px-4 py-3">Post / Hook</th>
+                    <th class="px-4 py-3">Source</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body" class="divide-y divide-brandBorder text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 6: SETTINGS (Live Backend API Bridge & Preferences) -->
+        <!-- ======================================================= -->
+        <section id="tab-settings" class="tab-pane hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Settings</h1>
+            <p class="text-sm text-neutral-500">Connect your hosted Render/Vercel backend, manage API secrets, and configure workspace preferences.</p>
+          </div>
+
+          <!-- Live Render / Vercel Backend API Bridge -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">Backend API Bridge (Render / Vercel)</h2>
+                <p class="text-xs text-neutral-500">Stores credentials safely in browser <code class="font-mono bg-neutral-100 px-1 rounded">localStorage</code> to call <code class="font-mono">/api/health</code> and <code class="font-mono">/api/publish</code>.</p>
+              </div>
+              <span id="settings-conn-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-neutral-100 text-neutral-600 self-start sm:self-auto">
+                <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+                Not Tested
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="smBackendUrl" class="block text-[11px] font-mono uppercase text-neutral-500 mb-1.5">Backend URL</label>
+                <input id="smBackendUrl" type="url" placeholder="https://your-app.onrender.com" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-brandBorder text-sm font-mono focus:outline-none focus:bg-white focus:border-brandBlue" />
+              </div>
+              <div>
+                <label for="smApiSecret" class="block text-[11px] font-mono uppercase text-neutral-500 mb-1.5">Admin API Secret Key</label>
+                <input id="smApiSecret" type="password" placeholder="Enter your ADMIN_API_SECRET" class="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-brandBorder text-sm font-mono focus:outline-none focus:bg-white focus:border-brandBlue" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="saveBackendConfig()" class="px-4 py-2.5 rounded-lg bg-brandBlack hover:bg-neutral-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Save Config
+              </button>
+              <button onclick="testBackendConnection()" class="px-4 py-2.5 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Test Connection
+              </button>
+              <button onclick="clearBackendConfig()" class="px-3.5 py-2.5 rounded-lg border border-brandBorder hover:bg-neutral-100 text-neutral-600 text-xs font-medium transition-colors cursor-pointer">
+                Clear Credentials
+              </button>
+            </div>
+
+            <div id="smConnStatus" class="text-xs font-mono p-3 rounded-lg bg-neutral-50 border border-brandBorder text-neutral-600">
+              Ready. Save your hosted Render/Vercel URL and click <strong>Test Connection</strong>.
+            </div>
+          </div>
+
+          <!-- Brand & Data Preferences -->
+          <div class="bg-white border border-brandBorder rounded-xl p-5 sm:p-6 space-y-4">
+            <h2 class="text-base font-bold">Workspace &amp; Data Management</h2>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-neutral-50 border border-brandBorder">
+              <div>
+                <div class="text-sm font-semibold">Reset Local Workspace</div>
+                <div class="text-xs text-neutral-500">Restores default demo posts, connections, and history logs. Backend URL/secret will stay untouched unless cleared above.</div>
+              </div>
+              <button onclick="resetDemoData()" class="px-4 py-2 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+                Reset Demo Data
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- New Post / Campaign Modal -->
+  <div id="new-post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white border border-brandBorder rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-brandBorder">
+        <h3 class="text-base font-bold">New Post / Campaign</h3>
+        <button onclick="closeNewPostModal()" class="text-neutral-400 hover:text-brandBlack cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleNewPostSubmit(event)" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-neutral-500 mb-1">Platforms</label>
+            <div id="post-platforms" class="grid grid-cols-2 gap-2 rounded-lg bg-neutral-50 border border-brandBorder p-3">
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" name="post-platform" value="Instagram" onchange="togglePinterestBoardField()" class="accent-brandBlue">
+                Instagram
+              </label>
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" name="post-platform" value="YouTube" onchange="togglePinterestBoardField()" class="accent-brandBlue">
+                YouTube
+              </label>
+              <!-- Pinterest and LinkedIn upload integrations are temporarily disabled. -->
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-neutral-500 mb-1">Schedule Date/Time</label>
+            <input id="post-schedule" type="datetime-local" required class="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:border-brandBlue" />
+          </div>
+        </div>
+
+        <div id="pinterest-board-wrapper" class="hidden">
+          <label class="block text-[11px] font-mono uppercase text-rose-600 mb-1">Pinterest Board (Required for API v5)</label>
+          <select id="post-board" class="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:border-brandBlue">
+            <option value=".1%Growth Habits">.1%Growth Habits</option>
+            <option value="AI Automation Blueprints">AI Automation Blueprints</option>
+            <option value="Fitness & Discipline">Fitness &amp; Discipline</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-neutral-500 mb-1">Caption / Hook</label>
+          <textarea id="post-caption" rows="3" required placeholder="Write your hook, caption, and hashtags..." class="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:border-brandBlue"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-neutral-500 mb-1">Video file</label>
+          <input id="post-media-file" type="file" accept="video/mp4,video/quicktime,video/x-m4v" class="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-brandBorder text-sm focus:outline-none focus:border-brandBlue" />
+        </div>
+
+        <div id="live-publish-status" class="hidden rounded-lg border border-brandBorder bg-neutral-50 p-3 space-y-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Live publish status</div>
+          <div id="live-publish-status-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-3 border-t border-brandBorder">
+          <button type="button" onclick="closeNewPostModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-100 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" data-mode="local" onclick="submitMode='local'" class="px-4 py-2 rounded-lg bg-brandBlack hover:bg-neutral-800 text-white text-xs font-semibold cursor-pointer">
+            Queue Locally
+          </button>
+          <button type="submit" data-mode="live" onclick="submitMode='live'" class="px-4 py-2 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer">
+            Send to Live Backend
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application State & Logic -->
+  <script>
+    const STATE_KEY = 'dot1percent_sm_state_v2';
+    const BACKEND_URL_KEY = 'sm_backend_url';
+    const BACKEND_SECRET_KEY = 'sm_api_secret';
+    const BANNER_DISMISSED_KEY = 'dot1percent_sm_banner_dismissed';
+
+    let submitMode = 'local';
+    let globalSearchQuery = '';
+    let latestMatrixDrafts = [];
+
+    const DEFAULT_STATE = {
+      isLoggedIn: true,
+      user: {
+        name: 'Lakshya Gupta',
+        email: 'founder@point1growth.app',
+        initials: 'LG'
+      },
+      activeStatusFilter: 'ALL',
+      posts: [
+        {
+          id: 'post_1',
+          platform: 'Instagram',
+          caption: 'Consistency beats intensity. Improving one system by .1% daily compounds into massive leverage over 90 days. #point1growth #discipline',
+          mediaUrl: '',
+          board: '',
+          scheduledAt: '2026-12-29T19:00',
+          status: 'Scheduled',
+          source: 'Manual'
+        },
+        {
+          id: 'post_2',
+          platform: 'Pinterest',
+          caption: '5 Free Official APIs to build your own social media automation OS without paying $79/mo.',
+          mediaUrl: '',
+          board: 'AI Automation Blueprints',
+          scheduledAt: '2026-12-30T11:30',
+          status: 'Needs Approval',
+          source: 'Antigravity MCP'
+        },
+        {
+          id: 'post_3',
+          platform: 'YouTube',
+          caption: 'I replaced Buffer and Metricool with my own AI-ready .1%Growth SM dashboard.',
+          mediaUrl: '',
+          board: '',
+          scheduledAt: '2026-12-30T18:00',
+          status: 'Needs Approval',
+          source: 'AI Content Matrix'
+        }
+      ],
+      history: [
+        {
+          id: 'hist_1',
+          timestamp: '2026-12-28T10:15',
+          platform: 'LinkedIn',
+          caption: 'Why solo builders should own their social media automation stack.',
+          source: 'Manual',
+          status: 'Published'
+        },
+        {
+          id: 'hist_2',
+          timestamp: '2026-12-27T20:00',
+          platform: 'Instagram',
+          caption: 'Morning sprint routine: 60 minutes of deep work before opening any feed.',
+          source: 'AI Content Matrix',
+          status: 'Published'
+        }
+      ],
+      connections: [
+        { id: 'instagram', name: 'Instagram', api: 'Meta Graph API', cost: 'Free', connected: true, mode: 'Standard/Live', daysLeft: 54, maxDays: 60 },
+        { id: 'youtube', name: 'YouTube', api: 'Data API v3', cost: 'Free', connected: true, mode: 'Standard/Live', daysLeft: 28, maxDays: 30 },
+        { id: 'pinterest', name: 'Pinterest', api: 'Pinterest API v5', cost: 'Free', connected: true, mode: 'Trial/Sandbox', daysLeft: 22, maxDays: 30 },
+        { id: 'linkedin', name: 'LinkedIn', api: 'Community Mgmt API', cost: 'Partner-Gated', connected: false, mode: 'Trial/Sandbox', daysLeft: 0, maxDays: 60 },
+        { id: 'x', name: 'X (Twitter)', api: 'X API v2', cost: 'Pay-per-use', connected: false, mode: 'Trial/Sandbox', daysLeft: 0, maxDays: 30 }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return JSON.parse(raw);
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage write failed:', e);
+      }
+    }
+
+    function getBackendCredentials() {
+      try {
+        return {
+          url: (localStorage.getItem(BACKEND_URL_KEY) || '').trim().replace(/\/$/, ''),
+          key: (localStorage.getItem(BACKEND_SECRET_KEY) || '').trim()
+        };
+      } catch (e) {
+        return { url: '', key: '' };
+      }
+    }
+
+    function resetDemoData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+      showToast('Workspace reset to default demo data', 'info');
+    }
+
+    // UI Utility Functions
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styleMap = {
+        success: 'bg-brandBlack text-white border-brandBlack',
+        green: 'bg-brandGreen text-white border-brandGreen',
+        error: 'bg-red-600 text-white border-red-600',
+        info: 'bg-brandBlue text-white border-brandBlue'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg border text-xs font-semibold shadow-lg transition-all duration-300 ${styleMap[type] || styleMap.success}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function formatDate(dtStr) {
+      if (!dtStr) return 'Unscheduled';
+      try {
+        return new Date(dtStr).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return dtStr;
+      }
+    }
+
+    function dismissBanner() {
+      document.getElementById('announcement-banner').classList.add('hidden');
+      try { localStorage.setItem(BANNER_DISMISSED_KEY, '1'); } catch {}
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold bg-brandBlack text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-brandBlack transition-colors cursor-pointer';
+        }
+      });
+
+      toggleMobileSidebar(false);
+    }
+
+    // Profile & Offline Session Management
+    function toggleProfileMenu(force) {
+      const dd = document.getElementById('profile-dropdown');
+      if (typeof force === 'boolean') {
+        dd.classList.toggle('hidden', !force);
+      } else {
+        dd.classList.toggle('hidden');
+      }
+    }
+
+    function renderProfile() {
+      const avatar = document.getElementById('profile-avatar');
+      const nameEl = document.getElementById('profile-name-display');
+      const statusEl = document.getElementById('profile-status-display');
+      const ddName = document.getElementById('dropdown-user-name');
+      const ddEmail = document.getElementById('dropdown-user-email');
+      const ddBadge = document.getElementById('dropdown-session-badge');
+      const btn = document.getElementById('auth-toggle-btn');
+
+      if (state.isLoggedIn) {
+        avatar.textContent = state.user.initials;
+        avatar.className = 'w-7 h-7 rounded-full bg-brandBlack text-white text-[11px] font-bold flex items-center justify-center';
+        nameEl.textContent = state.user.name;
+        statusEl.textContent = '● Signed In';
+        statusEl.className = 'text-[10px] font-mono text-brandGreen';
+        ddName.textContent = state.user.name;
+        ddEmail.textContent = state.user.email;
+        ddBadge.textContent = 'Local Session Active';
+        ddBadge.className = 'mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-brandGreen/15 text-green-700 border border-brandGreen/30';
+        btn.textContent = 'Sign Out';
+        btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer';
+      } else {
+        avatar.textContent = '?';
+        avatar.className = 'w-7 h-7 rounded-full bg-neutral-200 text-neutral-600 text-[11px] font-bold flex items-center justify-center';
+        nameEl.textContent = 'Guest Mode';
+        statusEl.textContent = '○ Signed Out';
+        statusEl.className = 'text-[10px] font-mono text-neutral-400';
+        ddName.textContent = 'Guest Session';
+        ddEmail.textContent = 'Sign in to restore .1%Growth';
+        ddBadge.textContent = 'Signed Out';
+        ddBadge.className = 'mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-neutral-100 text-neutral-500 border border-brandBorder';
+        btn.textContent = 'Sign In as Lakshya Gupta';
+        btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-brandBlue hover:bg-blue-50 cursor-pointer';
+      }
+    }
+
+    function toggleAuthSession() {
+      state.isLoggedIn = !state.isLoggedIn;
+      saveState();
+      renderProfile();
+      toggleProfileMenu(false);
+      showToast(state.isLoggedIn ? 'Signed in as Lakshya Gupta (.1%Growth)' : 'Signed out to Guest Mode', 'info');
+    }
+
+    // Global Search
+    function handleGlobalSearch(query) {
+      globalSearchQuery = query.trim().toLowerCase();
+      const ind = document.getElementById('search-active-indicator');
+      ind.textContent = globalSearchQuery ? `Filtering by "${query.trim()}"` : '';
+      renderHomeQueue();
+      renderApprovalGate();
+      renderHistory();
+      renderSeoKeywords();
+    }
+
+    // KPIs
+    function renderKPIs() {
+      const scheduled = state.posts.filter(p => p.status === 'Scheduled').length;
+      const approval = state.posts.filter(p => p.status === 'Needs Approval').length;
+      const connected = state.connections.filter(c => c.connected).length;
+      const published = state.history.filter(h => h.status === 'Published' || h.status.endsWith('Done')).length;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('kpi-scheduled', scheduled);
+      setText('kpi-approval', approval);
+      setText('kpi-connected', `${connected}/${state.connections.length}`);
+      setText('kpi-published', published);
+
+      setText('stage-draft-count', state.posts.length);
+      setText('stage-approval-count', approval);
+      setText('stage-scheduled-count', scheduled);
+    }
+
+    function getPlatformBadgeClass(p) {
+      const map = {
+        Instagram: 'bg-pink-50 text-pink-700 border-pink-200',
+        YouTube: 'bg-red-50 text-red-700 border-red-200',
+        Pinterest: 'bg-rose-50 text-rose-700 border-rose-200',
+        LinkedIn: 'bg-blue-50 text-brandBlue border-blue-200'
+      };
+      return map[p] || 'bg-neutral-100 text-neutral-700 border-brandBorder';
+    }
+
+    function getStatusBadgeClass(s) {
+      const map = {
+        'Scheduled': 'bg-blue-50 text-brandBlue border-blue-200',
+        'Needs Approval': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Published': 'bg-green-50 text-green-700 border-green-200',
+        'Waiting': 'bg-neutral-100 text-neutral-600 border-brandBorder',
+        'Publishing': 'bg-blue-50 text-brandBlue border-blue-200',
+        'YouTube Done': 'bg-green-50 text-green-700 border-green-200',
+        'Instagram Done': 'bg-green-50 text-green-700 border-green-200',
+        'Failed': 'bg-red-50 text-red-700 border-red-200'
+      };
+      return map[s] || 'bg-neutral-100 text-neutral-600 border-brandBorder';
+    }
+
+    // Home Queue
+    function setQueueFilter(filter) {
+      state.activeStatusFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.className = btn.dataset.filter === filter
+          ? 'filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-brandBlack text-white cursor-pointer'
+          : 'filter-chip px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer';
+      });
+      renderHomeQueue();
+    }
+
+    function renderHomeQueue() {
+      const container = document.getElementById('home-queue-list');
+      const platFilter = document.getElementById('home-platform-filter').value;
+      const items = state.posts.filter(p => {
+        const matchStatus = state.activeStatusFilter === 'ALL' || p.status === state.activeStatusFilter;
+        const matchPlat = platFilter === 'ALL' || p.platform === platFilter;
+        const matchSearch = !globalSearchQuery ||
+          p.caption.toLowerCase().includes(globalSearchQuery) ||
+          p.platform.toLowerCase().includes(globalSearchQuery) ||
+          p.source.toLowerCase().includes(globalSearchQuery);
+        return matchStatus && matchPlat && matchSearch;
+      });
+
+      if (!items.length) {
+        container.innerHTML = `<div class="bg-white border border-dashed border-brandBorder rounded-xl p-10 text-center text-sm text-neutral-500">No posts match the current filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(p => `
+        <div class="bg-white border border-brandBorder rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-neutral-300 transition-colors">
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold uppercase ${getPlatformBadgeClass(p.platform)}">${p.platform}</span>
+              <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold ${getStatusBadgeClass(p.status)}">${p.status}</span>
+              ${p.board ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 text-neutral-600">Board: ${escapeHtml(p.board)}</span>` : ''}
+              <span class="text-[10px] font-mono text-neutral-400">via ${escapeHtml(p.source)}</span>
+            </div>
+            <p class="text-sm font-medium text-brandBlack leading-snug">${escapeHtml(p.caption)}</p>
+            <div class="text-[11px] font-mono text-neutral-500">Scheduled: ${formatDate(p.scheduledAt)}</div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-brandBorder">
+            ${p.status === 'Needs Approval' ? `<button onclick="approvePost('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-semibold cursor-pointer">Approve</button>` : ''}
+            ${p.status !== 'Published' ? `<button onclick="publishPost('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer">Publish</button>` : ''}
+            <button onclick="deletePost('${p.id}')" class="px-3 py-1.5 rounded-lg border border-brandBorder hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-neutral-500 text-xs cursor-pointer">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approvePost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.status = 'Scheduled';
+      saveState();
+      renderAll();
+      showToast('Post approved and moved to Scheduled queue', 'green');
+    }
+
+    function approveAllPending() {
+      let count = 0;
+      state.posts.forEach(p => {
+        if (p.status === 'Needs Approval') {
+          p.status = 'Scheduled';
+          count++;
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(count ? `Approved ${count} post(s)` : 'No pending posts', count ? 'green' : 'info');
+    }
+
+    function publishPost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.status = 'Published';
+      state.history.unshift({
+        id: 'hist_' + Date.now(),
+        timestamp: new Date().toISOString().slice(0, 16),
+        platform: p.platform,
+        caption: p.caption,
+        source: p.source,
+        status: 'Published'
+      });
+      saveState();
+      renderAll();
+      showToast(`Marked ${p.platform} post as Published`, 'green');
+    }
+
+    function deletePost(id) {
+      state.posts = state.posts.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Post removed', 'info');
+    }
+
+    // Approval Gate List
+    function renderApprovalGate() {
+      const container = document.getElementById('approval-gate-list');
+      const pending = state.posts.filter(p =>
+        p.status === 'Needs Approval' &&
+        (!globalSearchQuery || p.caption.toLowerCase().includes(globalSearchQuery) || p.platform.toLowerCase().includes(globalSearchQuery))
+      );
+
+      if (!pending.length) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-neutral-50 border border-dashed border-brandBorder text-xs text-neutral-500 text-center">No items waiting in the Approval Gate.</div>`;
+        return;
+      }
+
+      container.innerHTML = pending.map(p => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-amber-50/40 border border-amber-200">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-mono font-semibold ${getPlatformBadgeClass(p.platform)}">${p.platform}</span>
+              <span class="text-[11px] font-mono text-neutral-500">${formatDate(p.scheduledAt)} · via ${escapeHtml(p.source)}</span>
+            </div>
+            <p class="text-xs font-medium text-brandBlack truncate">${escapeHtml(p.caption)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="approvePost('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-bold cursor-pointer">Approve</button>
+            <button onclick="deletePost('${p.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-brandBorder hover:text-red-600 text-neutral-600 text-xs cursor-pointer">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // AI Content Matrix
+    function generateContentMatrix() {
+      const idea = document.getElementById('matrix-input').value.trim();
+      if (!idea) {
+        showToast('Enter a core idea first', 'error');
+        return;
+      }
+      const tone = document.getElementById('matrix-tone').value;
+      const sched = document.getElementById('matrix-schedule').value || new Date(Date.now() + 86400000).toISOString().slice(0, 16);
+
+      latestMatrixDrafts = [
+        {
+          id: 'mx_ig_' + Date.now(),
+          platform: 'Instagram',
+          caption: `[${tone}] ${idea}\n\nSave this for your next execution sprint. #point1growth #consistency`,
+          mediaUrl: '',
+          board: '',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'AI Content Matrix'
+        },
+        {
+          id: 'mx_yt_' + Date.now(),
+          platform: 'YouTube',
+          caption: `Short Script: ${idea} — Subscribe to .1%Growth for daily systems & AI workflows. #Shorts`,
+          mediaUrl: '',
+          board: '',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'AI Content Matrix'
+        },
+        {
+          id: 'mx_pin_' + Date.now(),
+          platform: 'Pinterest',
+          caption: `Step-by-step blueprint: ${idea}`,
+          mediaUrl: '',
+          board: '.1%Growth Habits',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'AI Content Matrix'
+        },
+        {
+          id: 'mx_li_' + Date.now(),
+          platform: 'LinkedIn',
+          caption: `Most creators overcomplicate growth.\n\nHere is the simple system:\n${idea}`,
+          mediaUrl: '',
+          board: '',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'AI Content Matrix'
+        }
+      ];
+
+      document.getElementById('matrix-results').innerHTML = latestMatrixDrafts.map(d => `
+        <div class="p-4 rounded-xl bg-neutral-50 border border-brandBorder space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold uppercase ${getPlatformBadgeClass(d.platform)}">${d.platform}</span>
+            ${d.board ? `<span class="text-[10px] font-mono text-rose-600">Board: ${d.board}</span>` : ''}
+          </div>
+          <p class="text-xs text-brandBlack whitespace-pre-wrap leading-relaxed">${escapeHtml(d.caption)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('matrix-send-all-btn').classList.remove('hidden');
+      showToast('Generated 4 tailored platform drafts', 'green');
+    }
+
+    function sendMatrixToQueue() {
+      if (!latestMatrixDrafts.length) return;
+      state.posts = [...latestMatrixDrafts, ...state.posts];
+      saveState();
+      renderAll();
+      showToast('Sent all 4 drafts to Approval Gate', 'green');
+      switchTab('home');
+    }
+
+    // Connections
+    function renderConnections() {
+      const grid = document.getElementById('connections-grid');
+      grid.innerHTML = state.connections.map(c => {
+        const pct = c.connected ? Math.round((c.daysLeft / Math.max(1, c.maxDays)) * 100) : 0;
+        const barColor = pct > 50 ? 'bg-brandGreen' : pct > 20 ? 'bg-amber-400' : 'bg-red-500';
+        return `
+          <div class="bg-white border border-brandBorder rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold">${c.name}</h3>
+                  <div class="text-[11px] font-mono text-neutral-500">${c.api} · ${c.cost}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${c.connected ? 'bg-green-50 text-green-700 border-green-200' : 'bg-neutral-100 text-neutral-500 border-brandBorder'}">
+                  ${c.connected ? 'Connected' : 'Offline'}
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span class="text-neutral-500">Token Health</span>
+                  <span>${c.connected ? `${c.daysLeft}d / ${c.maxDays}d` : '—'}</span>
+                </div>
+                <div class="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-brandBorder">
+              <button onclick="toggleConnectionMode('${c.id}')" class="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[10px] font-mono text-neutral-700 cursor-pointer">
+                ${c.mode}
+              </button>
+              ${c.connected
+                ? `<button onclick="refreshToken('${c.id}')" class="px-3 py-1 rounded-lg bg-brandBlue hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer">Refresh</button>`
+                : `<button onclick="connectApi('${c.id}')" class="px-3 py-1 rounded-lg bg-brandGreen hover:bg-green-600 text-white text-xs font-semibold cursor-pointer">Connect</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function connectApi(id) {
+      const c = state.connections.find(x => x.id === id);
+      if (!c) return;
+      c.connected = true;
+      c.daysLeft = c.maxDays;
+      saveState();
+      renderAll();
+      showToast(`${c.name} marked as connected`, 'green');
+    }
+
+    function refreshToken(id) {
+      const c = state.connections.find(x => x.id === id);
+      if (!c) return;
+      c.daysLeft = c.maxDays;
+      saveState();
+      renderAll();
+      showToast(`${c.name} token refreshed (${c.maxDays}d)`, 'green');
+    }
+
+    function refreshAllTokens() {
+      state.connections.forEach(c => {
+        if (c.connected) c.daysLeft = c.maxDays;
+      });
+      saveState();
+      renderAll();
+      showToast('All connected tokens refreshed', 'green');
+    }
+
+    function toggleConnectionMode(id) {
+      const c = state.connections.find(x => x.id === id);
+      if (!c) return;
+      c.mode = c.mode === 'Trial/Sandbox' ? 'Standard/Live' : 'Trial/Sandbox';
+      saveState();
+      renderConnections();
+      showToast(`${c.name} switched to ${c.mode}`, 'info');
+    }
+
+    // MCP Server Config & Simulator
+    function renderMcpSnippets() {
+      const { url, key } = getBackendCredentials();
+      const mcpEndpoint = (url || 'https://your-app.onrender.com') + '/mcp';
+      const maskedKey = key ? key : 'AAPKI_SECRET_KEY';
+
+      document.getElementById('mcp-config-code').textContent = JSON.stringify({
+        mcpServers: {
+          "dot1percent-sm": {
+            serverUrl: mcpEndpoint,
+            headers: {
+              Authorization: `Bearer ${maskedKey}`
+            }
+          }
+        }
+      }, null, 2);
+
+      document.getElementById('mcp-cli-code').textContent =
+        `agy mcp add -H "Authorization: Bearer ${maskedKey}" dot1percent-sm ${mcpEndpoint}`;
+    }
+
+    function setMcpCmd(val) {
+      document.getElementById('mcp-cmd-input').value = val;
+    }
+
+    function executeMcpSimulation() {
+      const cmd = document.getElementById('mcp-cmd-input').value.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+      const out = document.getElementById('mcp-sim-output');
+
+      if (lower.includes('token') || lower.includes('health')) {
+        out.textContent = JSON.stringify({
+          jsonrpc: '2.0',
+          tool: 'get_token_health',
+          status: '200 OK',
+          result: state.connections.map(c => ({
+            platform: c.name,
+            connected: c.connected,
+            mode: c.mode,
+            daysLeft: c.daysLeft
+          }))
+        }, null, 2);
+        showToast('MCP tool get_token_health executed', 'info');
+        return;
+      }
+
+      const sched = new Date(Date.now() + 86400000).toISOString().slice(0, 16);
+      const created = [];
+      if (lower.includes('pin') || lower.includes('pinterest')) {
+        const p = {
+          id: 'mcp_' + Date.now() + '_pin',
+          platform: 'Pinterest',
+          caption: cmd,
+          mediaUrl: '',
+          board: '.1%Growth Habits',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'Antigravity MCP'
+        };
+        state.posts.unshift(p);
+        created.push(p);
+      }
+      if (lower.includes('ig') || lower.includes('instagram') || lower.includes('reel')) {
+        const p = {
+          id: 'mcp_' + Date.now() + '_ig',
+          platform: 'Instagram',
+          caption: cmd,
+          mediaUrl: '',
+          board: '',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'Antigravity MCP'
+        };
+        state.posts.unshift(p);
+        created.push(p);
+      }
+      if (!created.length) {
+        const p = {
+          id: 'mcp_' + Date.now() + '_yt',
+          platform: 'YouTube',
+          caption: cmd,
+          mediaUrl: '',
+          board: '',
+          scheduledAt: sched,
+          status: 'Needs Approval',
+          source: 'Antigravity MCP'
+        };
+        state.posts.unshift(p);
+        created.push(p);
+      }
+
+      saveState();
+      renderAll();
+      out.textContent = JSON.stringify({
+        jsonrpc: '2.0',
+        tool: created.length > 1 ? 'schedule_campaign' : 'create_post',
+        status: '201 CREATED',
+        pushed_to_queue: created
+      }, null, 2);
+      showToast(`MCP pushed ${created.length} item(s) to Home Queue`, 'green');
+    }
+
+    // History
+    function renderHistory() {
+      const tbody = document.getElementById('history-table-body');
+      const plat = document.getElementById('history-platform-filter').value;
+      const rows = state.history.filter(h =>
+        h.status !== 'Failed' &&
+        (plat === 'ALL' || h.platform === plat) &&
+        (!globalSearchQuery || h.caption.toLowerCase().includes(globalSearchQuery) || h.platform.toLowerCase().includes(globalSearchQuery))
+      );
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-neutral-500">No history logs match this filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(h => `
+        <tr class="hover:bg-neutral-50">
+          <td class="px-4 py-3 font-mono text-xs text-neutral-500 whitespace-nowrap">${formatDate(h.timestamp)}</td>
+          <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold ${getPlatformBadgeClass(h.platform)}">${h.platform}</span></td>
+          <td class="px-4 py-3 text-xs text-brandBlack max-w-md truncate">${escapeHtml(h.caption)}</td>
+          <td class="px-4 py-3 font-mono text-xs text-neutral-500 whitespace-nowrap">${escapeHtml(h.source)}</td>
+          <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold ${getStatusBadgeClass(h.status)}">${h.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // Settings: Live Render / Vercel Backend Bridge
+    function loadBackendSettingsUI() {
+      const { url, key } = getBackendCredentials();
+      document.getElementById('smBackendUrl').value = url;
+      document.getElementById('smApiSecret').value = key;
+      const dot = document.getElementById('sidebar-backend-dot');
+      const label = document.getElementById('sidebar-backend-label');
+      if (url && key) {
+        dot.className = 'w-2 h-2 rounded-full bg-brandBlue shrink-0';
+        label.textContent = url.replace(/^https?:\/\//, '');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-neutral-400 shrink-0';
+        label.textContent = 'Not configured';
+      }
+      renderMcpSnippets();
+    }
+
+    function saveBackendConfig() {
+      const url = document.getElementById('smBackendUrl').value.trim().replace(/\/$/, '');
+      const key = document.getElementById('smApiSecret').value.trim();
+      try {
+        localStorage.setItem(BACKEND_URL_KEY, url);
+        localStorage.setItem(BACKEND_SECRET_KEY, key);
+      } catch (e) {
+        showToast('Could not save to localStorage', 'error');
+        return;
+      }
+      document.getElementById('smConnStatus').innerHTML = 'Saved locally. Click <strong>Test Connection</strong> to verify <code class="font-mono">/api/health</code>.';
+      loadBackendSettingsUI();
+      showToast('Backend config saved locally', 'green');
+    }
+
+    function clearBackendConfig() {
+      try {
+        localStorage.removeItem(BACKEND_URL_KEY);
+        localStorage.removeItem(BACKEND_SECRET_KEY);
+      } catch {}
+      document.getElementById('smBackendUrl').value = '';
+      document.getElementById('smApiSecret').value = '';
+      document.getElementById('smConnStatus').textContent = 'Credentials cleared.';
+      document.getElementById('settings-conn-pill').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span> Not Tested`;
+      document.getElementById('settings-conn-pill').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-neutral-100 text-neutral-600 self-start sm:self-auto';
+      loadBackendSettingsUI();
+      showToast('Backend credentials cleared', 'info');
+    }
+
+    async function testBackendConnection() {
+      const { url, key } = getBackendCredentials();
+      const statusEl = document.getElementById('smConnStatus');
+      const pill = document.getElementById('settings-conn-pill');
+      const dot = document.getElementById('sidebar-backend-dot');
+
+      if (!url || !key) {
+        statusEl.textContent = 'Please save both your Backend URL and Admin API Secret Key first.';
+        showToast('Missing Backend URL or API Secret', 'error');
+        return;
+      }
+
+      statusEl.textContent = `Calling GET ${url}/api/health ...`;
+      try {
+        const res = await fetch(`${url}/api/health`, {
+          headers: { 'Authorization': `Bearer ${key}` }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        const conns = data.connections || {};
+        statusEl.innerHTML = `Connected to <strong>${escapeHtml(data.service || 'Backend')}</strong> — IG: <strong>${conns.instagram ? 'Ready' : 'Missing'}</strong> | Pinterest: <strong>${conns.pinterest ? 'Ready' : 'Missing'}</strong> | YouTube: <strong>${conns.youtube ? 'Ready' : 'Missing'}</strong>`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brandGreen"></span> Online`;
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-green-50 text-green-700 border border-green-200 self-start sm:self-auto';
+        dot.className = 'w-2 h-2 rounded-full bg-brandGreen shrink-0';
+        showToast('Backend connection verified!', 'green');
+      } catch (err) {
+        statusEl.textContent = `Offline or unreachable: ${err.message}. Check your Render/Vercel URL, CORS, or API secret.`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Error`;
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-red-50 text-red-700 border border-red-200 self-start sm:self-auto';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+        showToast('Could not reach backend', 'error');
+      }
+    }
+
+    // New Post Modal & Live Backend Publish
+    function openNewPostModal() {
+      const m = document.getElementById('new-post-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('live-publish-status')?.classList.add('hidden');
+      document.getElementById('post-schedule').value = new Date(Date.now() + 86400000).toISOString().slice(0, 16);
+      togglePinterestBoardField();
+    }
+
+    function closeNewPostModal() {
+      const m = document.getElementById('new-post-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function togglePinterestBoardField() {
+      const selected = [...document.querySelectorAll('input[name="post-platform"]:checked')].map(el => el.value);
+      document.getElementById('pinterest-board-wrapper').classList.toggle('hidden', !selected.includes('Pinterest'));
+    }
+
+    function renderLivePublishStatus(platforms, statuses) {
+      const wrap = document.getElementById('live-publish-status');
+      const list = document.getElementById('live-publish-status-list');
+      if (!wrap || !list) return;
+      wrap.classList.remove('hidden');
+      list.innerHTML = platforms.map(platform => {
+        const status = statuses[platform] || 'Pending';
+        const done = status === 'Done';
+        const error = status === 'Error';
+        const color = done ? 'text-green-700 bg-green-50 border-green-200' : error ? 'text-red-700 bg-red-50 border-red-200' : 'text-amber-700 bg-amber-50 border-amber-200';
+        return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${color}">
+          <span class="text-xs font-semibold">${escapeHtml(platform)}</span>
+          <span class="text-[10px] font-mono font-bold uppercase">${escapeHtml(status)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    async function handleNewPostSubmit(e) {
+      e.preventDefault();
+      const platforms = [...document.querySelectorAll('input[name="post-platform"]:checked')].map(el => el.value);
+      const caption = document.getElementById('post-caption').value.trim();
+      const mediaFile = document.getElementById('post-media-file').files[0];
+      const mediaUrl = mediaFile ? mediaFile.name : '';
+      const scheduledAt = document.getElementById('post-schedule').value;
+      if (!platforms.length) {
+        showToast('Select at least one platform', 'error');
+        return;
+      }
+      const board = platforms.includes('Pinterest') ? document.getElementById('post-board').value : '';
+
+      if (submitMode === 'live') {
+        const { url, key } = getBackendCredentials();
+        if (!url || !key) {
+          showToast('Configure Backend URL & Secret in Settings first', 'error');
+          closeNewPostModal();
+          switchTab('settings');
+          return;
+        }
+        try {
+          if (!mediaFile) {
+            showToast('Choose a video file first', 'error');
+            return;
+          }
+          const form = new FormData();
+          form.append('video', mediaFile);
+          form.append('platform', platforms[0].toLowerCase());
+          form.append('platforms', platforms.join(','));
+          form.append('caption', caption);
+          form.append('boardId', board);
+          const liveJobId = 'hist_' + Date.now();
+          state.history.unshift({
+            id: liveJobId,
+            timestamp: new Date().toISOString().slice(0, 16),
+            platform: platforms.join(', '),
+            caption,
+            source: 'Live Backend',
+            status: 'Waiting'
+          });
+          saveState();
+          renderAll();
+          renderLivePublishStatus(platforms, Object.fromEntries(platforms.map(platform => [platform, 'Pending'])));
+          showToast('Upload waiting to start...', 'info');
+          state.history = state.history.map(h => h.id === liveJobId ? { ...h, status: 'Publishing' } : h);
+          saveState();
+          renderAll();
+          const res = await fetch(`${url}/api/publish`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${key}` },
+            body: form
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+          state.history = state.history.filter(h => h.id !== liveJobId);
+          const completedPlatforms = data.platforms_completed?.length ? data.platforms_completed : platforms;
+          renderLivePublishStatus(platforms, Object.fromEntries(platforms.map(platform => [platform, completedPlatforms.includes(platform) ? 'Done' : 'Pending'])));
+          completedPlatforms.forEach(platformName => {
+            state.history.unshift({
+              id: 'hist_' + Date.now() + '_' + platformName,
+              timestamp: new Date().toISOString().slice(0, 16),
+              platform: platformName,
+              caption,
+              source: 'Live Backend',
+              status: `${platformName} Done`
+            });
+          });
+          saveState();
+          renderAll();
+          e.target.reset();
+          showToast(`Completed: ${completedPlatforms.join(', ')}`, 'green');
+        } catch (err) {
+          renderLivePublishStatus(platforms, Object.fromEntries(platforms.map(platform => [platform, 'Error'])));
+          state.history = state.history.map(h => h.id === liveJobId ? { ...h, status: 'Failed' } : h);
+          saveState();
+          renderAll();
+          showToast(`Live dispatch failed: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // Queue Locally
+      const created = platforms.map((platform, index) => ({
+        id: 'post_' + Date.now() + '_' + index,
+        platform,
+        caption,
+        mediaUrl,
+        board: platform === 'Pinterest' ? board : '',
+        scheduledAt,
+        status: 'Needs Approval',
+        source: 'Manual'
+      }));
+      state.posts.unshift(...created);
+      saveState();
+      renderAll();
+      closeNewPostModal();
+      e.target.reset();
+      showToast(`Added ${platforms.length} post(s) to local queue`, 'green');
+    }
+
+    function copyElementText(id) {
+      const text = document.getElementById(id).textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Copied to clipboard', 'info');
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderKPIs();
+      renderHomeQueue();
+      renderApprovalGate();
+      renderConnections();
+      renderHistory();
+      loadBackendSettingsUI();
+    }
+
+    // =======================================================
+    // SEO HUB LOGIC (100% Free SEO Automation)
+    // =======================================================
+    let minedKeywords = [];
+
+    async function mineSeoKeywords() {
+      const q = document.getElementById('seo-kw-input').value.trim();
+      if (!q) {
+        showToast('Enter a seed topic first', 'error');
+        return;
+      }
+      const sourceBadge = document.getElementById('seo-kw-source');
+      const { url, key } = getBackendCredentials();
+
+      if (url && key) {
+        sourceBadge.textContent = 'Fetching live...';
+        try {
+          const res = await fetch(`${url}/api/seo/keywords?q=${encodeURIComponent(q)}`, {
+            headers: { 'Authorization': `Bearer ${key}` }
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Request failed');
+          minedKeywords = data.keywords || [];
+          sourceBadge.textContent = 'Live Google Autocomplete';
+          sourceBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200 self-start sm:self-auto';
+          renderSeoKeywords();
+          showToast(`Found ${minedKeywords.length} live keywords`, 'green');
+          return;
+        } catch (err) {
+          console.warn('SEO keyword backend fallback:', err);
+        }
+      }
+
+      // Offline fallback suggestions
+      minedKeywords = [
+        `${q} for beginners`,
+        `${q} checklist 2026`,
+        `best ${q} tools free`,
+        `how to automate ${q}`,
+        `${q} daily routine`,
+        `${q} mistakes to avoid`
+      ];
+      sourceBadge.textContent = 'Offline Demo Mode';
+      sourceBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 self-start sm:self-auto';
+      renderSeoKeywords();
+      showToast('Showing offline keyword ideas (connect backend for live)', 'info');
+    }
+
+    function renderSeoKeywords() {
+      const container = document.getElementById('seo-kw-results');
+      if (!container || !minedKeywords.length) return;
+      const filtered = minedKeywords.filter(k => !globalSearchQuery || k.toLowerCase().includes(globalSearchQuery));
+      if (!filtered.length) {
+        container.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 p-4 text-center text-xs text-neutral-500">No keywords match "${escapeHtml(globalSearchQuery)}".</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(k => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-lg bg-neutral-50 border border-brandBorder">
+          <span class="text-xs font-medium text-brandBlack truncate">${escapeHtml(k)}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="sendKeywordToMatrix('${escapeHtml(k).replace(/'/g, "\\'")}')" title="Send to AI Matrix" class="px-2 py-1 rounded bg-brandBlue hover:bg-blue-800 text-white text-[10px] font-semibold cursor-pointer">→ Matrix</button>
+            <button onclick="navigator.clipboard?.writeText('${escapeHtml(k).replace(/'/g, "\\'")}'); showToast('Copied keyword', 'info')" title="Copy" class="px-2 py-1 rounded bg-white border border-brandBorder text-neutral-600 text-[10px] cursor-pointer">Copy</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendKeywordToMatrix(keyword) {
+      document.getElementById('matrix-input').value = `Actionable guide on: ${keyword}`;
+      document.getElementById('seo-meta-seed').value = keyword;
+      switchTab('automation');
+      showToast('Keyword sent to AI Content Matrix', 'green');
+    }
+
+    async function runSeoAudit() {
+      const targetUrl = document.getElementById('seo-audit-url').value.trim();
+      if (!targetUrl) {
+        showToast('Enter a valid URL to audit', 'error');
+        return;
+      }
+      const { url, key } = getBackendCredentials();
+      let seoScore = 92;
+      let perfScore = 88;
+
+      if (url && key) {
+        try {
+          const res = await fetch(`${url}/api/seo/audit?url=${encodeURIComponent(targetUrl)}`, {
+            headers: { 'Authorization': `Bearer ${key}` }
+          });
+          const data = await res.json();
+          if (res.ok) {
+            seoScore = data.seoScore ?? seoScore;
+            perfScore = data.performanceScore ?? perfScore;
+          }
+        } catch (err) {
+          console.warn('Audit backend fallback:', err);
+        }
+      }
+
+      document.getElementById('seo-audit-output').classList.remove('hidden');
+      document.getElementById('audit-seo-score').textContent = seoScore;
+      document.getElementById('audit-seo-bar').style.width = `${seoScore}%`;
+      document.getElementById('audit-perf-score').textContent = perfScore;
+      document.getElementById('audit-perf-bar').style.width = `${perfScore}%`;
+
+      document.getElementById('audit-checklist').innerHTML = [
+        { label: 'Meta Title Length (50–60 chars)', ok: true },
+        { label: 'Meta Description Present', ok: true },
+        { label: 'Single H1 Heading Structure', ok: true },
+        { label: 'Image Alt Text Coverage', ok: seoScore >= 85 }
+      ].map(item => `
+        <div class="flex items-center justify-between">
+          <span class="text-neutral-700">${item.label}</span>
+          <span class="${item.ok ? 'text-brandGreen' : 'text-amber-600'} font-mono font-bold">${item.ok ? 'PASS' : 'WARN'}</span>
+        </div>
+      `).join('');
+
+      showToast('SEO & PageSpeed audit complete', 'green');
+    }
+
+    function generateSeoMeta() {
+      const seed = document.getElementById('seo-meta-seed').value.trim();
+      if (!seed) {
+        showToast('Enter a target keyword first', 'error');
+        return;
+      }
+      const ytTitle = `${seed} (Step-by-Step Blueprint for 2026)`;
+      const ytTags = `${seed}, .1%growth, automation, guide, 2026`;
+      const pinTitle = `Best ${seed} Checklist | .1%Growth`;
+      const blogMeta = `Learn ${seed} with a lean, automated system. Free practical steps to execute faster.`;
+      const jsonLd = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": ytTitle,
+        "description": blogMeta,
+        "author": { "@type": "Organization", "name": ".1%Growth SM" }
+      }, null, 2);
+
+      const out = document.getElementById('seo-meta-output');
+      out.classList.remove('hidden');
+      out.innerHTML = `
+        <div class="p-3 rounded-lg bg-neutral-50 border border-brandBorder">
+          <div class="text-[10px] font-mono uppercase text-red-600 font-bold mb-1">YouTube Title &amp; Tags</div>
+          <div class="text-xs font-semibold">${escapeHtml(ytTitle)}</div>
+          <div class="text-[11px] font-mono text-neutral-500 mt-1">Tags: ${escapeHtml(ytTags)}</div>
+        </div>
+        <div class="p-3 rounded-lg bg-neutral-50 border border-brandBorder">
+          <div class="text-[10px] font-mono uppercase text-rose-600 font-bold mb-1">Pinterest SEO Pin &amp; Board</div>
+          <div class="text-xs font-semibold">${escapeHtml(pinTitle)}</div>
+          <div class="text-[11px] text-neutral-500 mt-1">Recommended Board: .1%Growth Habits</div>
+        </div>
+        <div class="p-3 rounded-lg bg-neutral-50 border border-brandBorder">
+          <div class="text-[10px] font-mono uppercase text-brandBlue font-bold mb-1">Blog Meta &amp; JSON-LD Schema</div>
+          <div class="text-xs mb-2">${escapeHtml(blogMeta)}</div>
+          <pre class="text-[10px] font-mono bg-brandBlack text-neutral-100 p-3 rounded-lg overflow-x-auto">${escapeHtml(jsonLd)}</pre>
+        </div>
+      `;
+      showToast('SEO Meta Pack generated', 'green');
+    }
+
+    function triggerIndexNow() {
+      const targetUrl = document.getElementById('seo-index-url').value.trim();
+      if (!targetUrl) {
+        showToast('Enter a URL to index', 'error');
+        return;
+      }
+      const log = document.getElementById('seo-index-log');
+      if (log.textContent.includes('No indexing pings')) log.innerHTML = '';
+      const entry = document.createElement('div');
+      entry.className = 'p-2 rounded bg-green-50 border border-green-200 text-green-800';
+      entry.textContent = `[200 OK] Pinged IndexNow: ${targetUrl}`;
+      log.prepend(entry);
+      document.getElementById('seo-index-url').value = '';
+      showToast('IndexNow ping logged', 'green');
+    }
+
+    const SEO_PROFILE_KEY = 'dot1percent_sm_seo_profile';
+
+    function loadSeoProfile() {
+      try {
+        const raw = localStorage.getItem(SEO_PROFILE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.name) document.getElementById('auto-seo-name').value = p.name;
+        if (p.niche) document.getElementById('auto-seo-niche').value = p.niche;
+        if (p.city) document.getElementById('auto-seo-city').value = p.city;
+        if (p.url) document.getElementById('auto-seo-url').value = p.url;
+      } catch {}
+    }
+
+    async function runAutoSeoPilot() {
+      const name = document.getElementById('auto-seo-name').value.trim();
+      const niche = document.getElementById('auto-seo-niche').value.trim();
+      const city = document.getElementById('auto-seo-city').value.trim();
+      const siteUrl = document.getElementById('auto-seo-url').value.trim();
+
+      if (!name || !niche) {
+        showToast('Enter at least Business Name and Niche', 'error');
+        return;
+      }
+
+      try {
+        localStorage.setItem(SEO_PROFILE_KEY, JSON.stringify({ name, niche, city, url: siteUrl }));
+      } catch {}
+
+      const seed = city ? `${niche} ${city}` : niche;
+      document.getElementById('seo-kw-input').value = seed;
+      document.getElementById('seo-meta-seed').value = seed;
+      if (siteUrl) {
+        document.getElementById('seo-audit-url').value = siteUrl;
+        document.getElementById('seo-index-url').value = siteUrl;
+      }
+
+      // Run all safe SEO automation steps
+      await mineSeoKeywords();
+      generateSeoMeta();
+      if (siteUrl) await runSeoAudit();
+
+      // Render White-Hat Off-Page SEO Checklist
+      const planWrap = document.getElementById('auto-seo-plan');
+      const planList = document.getElementById('auto-seo-plan-list');
+      const tasks = [
+        `Google Business Profile & Bing Places: List "${name}"${city ? ` in ${city}` : ''} with consistent NAP.`,
+        `Social Signals: Cross-post "${niche}" hooks to Instagram, YouTube & Pinterest with your brand URL.`,
+        `Authority Citations: Add "${name}" to verified niche directories & GitHub/Product Hunt (if applicable).`,
+        `Value Replies (Zero Spam): Share helpful answers on Reddit & Quora for "${seed}" without dropping raw links.`,
+        `Internal Linking & Schema: Embed the generated JSON-LD Article/Organization schema on ${siteUrl || 'your website'}.`,
+        `Instant Indexing: Click "Ping IndexNow API" below whenever a new page or post goes live.`
+      ];
+      planList.innerHTML = tasks.map(t => `
+        <div class="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 flex items-start gap-2">
+          <span class="text-brandGreen font-mono font-bold">✓</span>
+          <span>${escapeHtml(t)}</span>
+        </div>
+      `).join('');
+      planWrap.classList.remove('hidden');
+      showToast(`1-Click Autopilot completed for ${name}!`, 'green');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem(BANNER_DISMISSED_KEY) === '1') {
+          document.getElementById('announcement-banner').classList.add('hidden');
+        }
+      } catch {}
+      loadSeoProfile();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

@@ -82,34 +82,44 @@ class Publisher:
         if cfg.instagram_enabled and not dry_run:
             self.instagram = InstagramUploader(cfg.instagram_api_version, cfg.instagram_user_id, cfg.instagram_token, cfg.public_video_base_url, cfg.public_video_token)
         self.dry_run = dry_run
+        logging.info("Publisher ready: YouTube=%s Instagram=%s", cfg.youtube_enabled, cfg.instagram_enabled)
 
-    def publish(self, path: Path, dry_run: bool = False):
+    def publish(self, path: Path, dry_run: bool = False, platforms=None):
+        logging.info("PUBLISH START: %s", path)
         key = str(path.resolve())
         if key in self.records and not dry_run:
             logging.info("Already processed: %s", path.name)
             return
         metadata = load_metadata(path)
+        logging.info("Metadata loaded for %s", path.name)
         if not is_due(metadata, self.cfg):
             logging.info("Waiting for scheduled_at: %s", path.name)
             return
         if not dry_run and not wait_until_stable(path):
             logging.warning("File disappeared or is still changing: %s", path)
             return
+        selected_platforms = {str(platform).strip().lower() for platform in platforms} if platforms else None
+        logging.info("Platforms selected for %s: %s", path.name, selected_platforms or "all enabled")
         result = {"file": key, "processed_at": datetime.now(timezone.utc).isoformat(), "metadata": metadata}
         try:
-            if self.youtube or (dry_run and self.cfg.youtube_enabled):
+            if (selected_platforms is None or "youtube" in selected_platforms) and (self.youtube or (dry_run and self.cfg.youtube_enabled)):
+                logging.info("YouTube step started: %s", path.name)
                 uploader = self.youtube or YouTubeUploader.__new__(YouTubeUploader)
                 if self.youtube is None:
                     uploader.privacy_status = self.cfg.youtube_privacy
                     uploader.category_id = self.cfg.youtube_category
                 result["youtube_id"] = uploader.upload(path, metadata, dry_run)
-            if self.instagram or (dry_run and self.cfg.instagram_enabled):
+                logging.info("YouTube step finished: %s", result["youtube_id"])
+            if (selected_platforms is None or "instagram" in selected_platforms) and (self.instagram or (dry_run and self.cfg.instagram_enabled)):
+                logging.info("Instagram step started: %s", path.name)
                 uploader = self.instagram or InstagramUploader.__new__(InstagramUploader)
                 if self.instagram is None:
                     uploader.base_url = self.cfg.public_video_base_url
                     uploader.public_token = self.cfg.public_video_token
                 result["instagram_id"] = uploader.publish(path, metadata, dry_run)
+                logging.info("Instagram step finished: %s", result["instagram_id"])
             if not dry_run:
+                logging.info("Saving processed record for %s", path.name)
                 self.records[key] = result
                 write_processed(self.processed_file, self.records)
                 destination = self.cfg.processed_dir / path.name
@@ -118,11 +128,14 @@ class Publisher:
                 sidecar = path.with_suffix(".json")
                 if sidecar.exists():
                     shutil.move(str(sidecar), str(self.cfg.processed_dir / sidecar.name))
+                logging.info("PUBLISH COMPLETE: moved %s to %s", path.name, destination)
+            return result
         except Exception:
             logging.exception("Publishing failed: %s", path)
             if not dry_run:
                 self.cfg.failed_dir.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, self.cfg.failed_dir / path.name)
+            raise
 
     def scan(self, dry_run=False):
         self.cfg.watch_dir.mkdir(parents=True, exist_ok=True)
